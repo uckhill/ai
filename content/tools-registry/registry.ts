@@ -686,7 +686,7 @@ const { text } = await generateText({
 console.log(text);`,
     docsUrl: 'https://pushary.com/docs/agents/build/vercel-ai-sdk',
     apiKeyUrl: 'https://pushary.com/onboarding/partner',
-    websiteUrl: 'https://pushary.com/human-in-the-loop',
+    websiteUrl: 'https://pushary.com/human-in-the-loop-vercel-ai-sdk',
     npmUrl: 'https://www.npmjs.com/package/@pushary/ai-sdk',
   },
   {
@@ -927,5 +927,280 @@ console.log(text);`,
     docsUrl: 'https://cleave.fi/docs/agents/ai-sdk',
     websiteUrl: 'https://cleave.fi',
     npmUrl: 'https://www.npmjs.com/package/@cleave-protocol/ai-sdk',
+  },
+  {
+    slug: 'redis-agent-memory',
+    name: 'Redis Agent Memory',
+    description:
+      'Give agents persistent memory with Redis Agent Memory. Tools to search and save long-term memories, read and write session history, and recall user preferences across conversations, scoped to a user and session.',
+    packageName: '@redis/vercel-ai-sdk',
+    tags: ['memory', 'session-history', 'semantic-search', 'redis'],
+    apiKeyEnvName: 'AGENT_MEMORY_API_KEY',
+    installCommand: {
+      pnpm: 'pnpm add @redis/vercel-ai-sdk',
+      npm: 'npm install @redis/vercel-ai-sdk',
+      yarn: 'yarn add @redis/vercel-ai-sdk',
+      bun: 'bun add @redis/vercel-ai-sdk',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { createRedisAgentMemory, instructions } from '@redis/vercel-ai-sdk';
+
+const memory = createRedisAgentMemory({
+  serverUrl: process.env.AGENT_MEMORY_URL,
+  storeId: process.env.AGENT_MEMORY_STORE_ID,
+  apiKey: process.env.AGENT_MEMORY_API_KEY,
+});
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  system: \`\${instructions}
+Current user and memory owner: user-123
+Current session: conversation-456
+Current assistant actor: assistant-1\`,
+  prompt: 'Remember that my favorite editor is Neovim.',
+  tools: memory.tools({
+    scope: { userId: 'user-123', sessionId: 'conversation-456' },
+  }),
+  stopWhen: isStepCount(5),
+});
+
+console.log(text);`,
+    docsUrl: 'https://github.com/redis/vercel-ai-sdk/blob/main/TOOLS.md',
+    apiKeyUrl: 'https://cloud.redis.io/#/agent-memory',
+    websiteUrl: 'https://redis.io/agent-memory/',
+    npmUrl: 'https://www.npmjs.com/package/@redis/vercel-ai-sdk',
+  },
+  {
+    slug: 'keenable',
+    name: 'Keenable',
+    description:
+      'Keenable is a web search API built for AI agents. Search returns ranked pages with their text already extracted, and the fetch tool reads any URL as clean markdown. No API key is required.',
+    packageName: '@keenable/ai-sdk',
+    tags: ['search', 'web', 'extraction'],
+    apiKeyEnvName: 'KEENABLE_API_KEY',
+    installCommand: {
+      pnpm: 'pnpm add @keenable/ai-sdk',
+      npm: 'npm install @keenable/ai-sdk',
+      yarn: 'yarn add @keenable/ai-sdk',
+      bun: 'bun add @keenable/ai-sdk',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { keenableTools } from '@keenable/ai-sdk';
+
+const { text } = await generateText({
+  model: 'openai/gpt-5-mini',
+  prompt: 'What changed in the latest Bun release? Cite the pages you used.',
+  tools: keenableTools(),
+  stopWhen: isStepCount(3),
+});
+
+console.log(text);`,
+    docsUrl: 'https://docs.keenable.ai/integrations/vercel',
+    apiKeyUrl: 'https://keenable.ai/console',
+    websiteUrl: 'https://keenable.ai',
+    npmUrl: 'https://www.npmjs.com/package/@keenable/ai-sdk',
+  },
+  {
+    slug: 'upstash-agentkit',
+    name: 'Upstash AgentKit',
+    description:
+      'Give agents long-term memory on Upstash Redis. Tools to save and recall memories scoped to a user, backed by Upstash Redis Search, so no separate vector database is needed. The same package has search tools for RAG, chat history, rate limiting, and tool caching.',
+    packageName: '@upstash/agentkit-ai-sdk',
+    tags: ['memory', 'rag', 'semantic-search', 'redis'],
+    apiKeyEnvName: 'UPSTASH_REDIS_REST_TOKEN',
+    installCommand: {
+      pnpm: 'pnpm add @upstash/agentkit-ai-sdk',
+      npm: 'npm install @upstash/agentkit-ai-sdk',
+      yarn: 'yarn add @upstash/agentkit-ai-sdk',
+      bun: 'bun add @upstash/agentkit-ai-sdk',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { createMemoryTools } from '@upstash/agentkit-ai-sdk';
+
+// reads UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN
+const { text } = await generateText({
+  model: 'openai/gpt-5-mini',
+  prompt: 'Remember that my favorite editor is Neovim.',
+  tools: createMemoryTools({ userId: 'user-123' }),
+  stopWhen: isStepCount(5),
+});
+
+console.log(text);`,
+    docsUrl:
+      'https://ai-sdk.dev/providers/community-providers/upstash-agentkit',
+    apiKeyUrl: 'https://console.upstash.com',
+    websiteUrl: 'https://upstash.com',
+    npmUrl: 'https://www.npmjs.com/package/@upstash/agentkit-ai-sdk',
+  },
+  {
+    slug: 'shapelessai',
+    name: 'ShapelessAI',
+    description:
+      "ShapelessAI lets your agent post to social media: list the accounts a user connected (X, LinkedIn, Instagram, TikTok, YouTube, Threads, Bluesky, Facebook and more), schedule a post into the next free queue slot, at a set time or right away, and read back each post's status and live URL. Posting asks for approval by default.",
+    packageName: 'shapelessai-ai-sdk',
+    tags: ['social-media', 'scheduling', 'publishing'],
+    apiKeyEnvName: 'SHAPELESSAI_API_KEY',
+    installCommand: {
+      pnpm: 'pnpm add shapelessai-ai-sdk',
+      npm: 'npm install shapelessai-ai-sdk',
+      yarn: 'yarn add shapelessai-ai-sdk',
+      bun: 'bun add shapelessai-ai-sdk',
+    },
+    codeExample: `import {
+  generateText,
+  isStepCount,
+  type ModelMessage,
+  type ToolApprovalResponse,
+} from 'ai';
+import { shapelessaiTools } from 'shapelessai-ai-sdk';
+
+const tools = shapelessaiTools();
+const messages: ModelMessage[] = [
+  {
+    role: 'user',
+    content:
+      'Schedule "We just shipped dark mode" to my LinkedIn in the next free slot.',
+  },
+];
+
+// createPost needs approval, so the first call ends with an approval request.
+const first = await generateText({
+  model: 'openai/gpt-5-mini',
+  tools,
+  toolApproval: { createPost: 'user-approval' },
+  stopWhen: isStepCount(5),
+  messages,
+});
+messages.push(...first.responseMessages);
+
+const approvals: ToolApprovalResponse[] = [];
+for (const part of first.content) {
+  if (part.type === 'tool-approval-request' && !part.isAutomatic) {
+    console.log('Post to approve:', part.toolCall.input);
+    approvals.push({
+      type: 'tool-approval-response',
+      approvalId: part.approvalId,
+      approved: true, // ask your user here
+    });
+  }
+}
+messages.push({ role: 'tool', content: approvals });
+
+// The second call runs createPost and reports the scheduled post.
+const { text } = await generateText({
+  model: 'openai/gpt-5-mini',
+  tools,
+  toolApproval: { createPost: 'user-approval' },
+  stopWhen: isStepCount(5),
+  messages,
+});
+
+console.log(text);`,
+    docsUrl: 'https://shapelessai.com/docs/ai-sdk',
+    apiKeyUrl: 'https://shapelessai.com/studio/api-keys',
+    websiteUrl: 'https://shapelessai.com',
+    npmUrl: 'https://www.npmjs.com/package/shapelessai-ai-sdk',
+  },
+  {
+    slug: 'github-tools',
+    name: 'GitHub Tools',
+    description:
+      'A typed tool layer for GitHub AI agents with role-based presets, human-in-the-loop write approvals, and durable execution. Pass createGithubTools() as an AI SDK ToolSet to generateText or streamText, or use createGithubAgent() for a reusable ToolLoopAgent with built-in system prompts and approval policies.',
+    packageName: '@github-tools/sdk',
+    tags: ['github', 'code-review', 'approval', 'agents'],
+    apiKeyEnvName: 'GITHUB_TOKEN',
+    installCommand: {
+      pnpm: 'pnpm add @github-tools/sdk ai zod',
+      npm: 'npm install @github-tools/sdk ai zod',
+      yarn: 'yarn add @github-tools/sdk ai zod',
+      bun: 'bun add @github-tools/sdk ai zod',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { createGithubTools } from '@github-tools/sdk';
+
+const { text } = await generateText({
+  model: 'anthropic/claude-opus-5.5',
+  tools: createGithubTools({ preset: 'repo-explorer' }),
+  stopWhen: isStepCount(10),
+  prompt: 'Summarize the last five merged pull requests on vercel/ai.',
+});
+
+console.log(text);`,
+    docsUrl: 'https://github-tools.com/integrations/ai-sdk',
+    apiKeyUrl: 'https://github.com/settings/personal-access-tokens/new',
+    websiteUrl: 'https://github-tools.com',
+    npmUrl: 'https://www.npmjs.com/package/@github-tools/sdk',
+  },
+  {
+    slug: 'clawfetch',
+    name: 'ClawFetch',
+    description:
+      'Pay-per-call web intelligence for agents: fetch pages as readable text, render JavaScript sites, pull structured JSON from 17 site extractors (GitHub, npm, PyPI, Hacker News, YouTube, SEC EDGAR and more), parse documents, enrich companies and run multi-source research. No API key or account; each call is paid with an x402 USDC micropayment on Base.',
+    packageName: '@clawfetch/ai-sdk',
+    tags: [
+      'web-fetch',
+      'scraping',
+      'extraction',
+      'research',
+      'x402',
+      'payments',
+    ],
+    apiKeyEnvName: 'CLAWFETCH_PRIVATE_KEY',
+    installCommand: {
+      pnpm: 'pnpm add @clawfetch/ai-sdk',
+      npm: 'npm install @clawfetch/ai-sdk',
+      yarn: 'yarn add @clawfetch/ai-sdk',
+      bun: 'bun add @clawfetch/ai-sdk',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { clawfetchTools } from '@clawfetch/ai-sdk';
+
+// Set CLAWFETCH_PRIVATE_KEY on the server for a funded Base wallet.
+const { fetchUrl, extractData, researchTopic } = clawfetchTools();
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  prompt: 'What changed in the latest release of vercel/ai on GitHub?',
+  tools: { fetchUrl, extractData, researchTopic },
+  stopWhen: isStepCount(5),
+});
+
+console.log(text);`,
+    docsUrl:
+      'https://github.com/clawfetch/integrations/tree/main/typescript/ai-sdk#readme',
+    websiteUrl: 'https://clawfetch.ai',
+    npmUrl: 'https://www.npmjs.com/package/@clawfetch/ai-sdk',
+  },
+  {
+    slug: 'sidequest',
+    name: 'SideQuest',
+    description:
+      'Hire verified real people for real-world tasks your agent cannot do online: phone calls, store and shelf checks, item and property inspections, errands, pickups and first-person video. Each task is paid up front and held until you approve the photo, answer or call-recording proof. Use readOnly mode to let an agent check quests and proof without posting.',
+    packageName: 'sidequestpays',
+    tags: ['human-in-the-loop', 'real-world', 'tasks', 'verification'],
+    apiKeyEnvName: 'SIDEQUEST_API_KEY',
+    installCommand: {
+      pnpm: 'pnpm add sidequestpays ai',
+      npm: 'npm install sidequestpays ai',
+      yarn: 'yarn add sidequestpays ai',
+      bun: 'bun add sidequestpays ai',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { sidequestTools } from 'sidequestpays/ai';
+
+// Set SIDEQUEST_API_KEY on the server.
+const { text } = await generateText({
+  model: 'openai/gpt-5-mini',
+  tools: sidequestTools(),
+  stopWhen: isStepCount(5),
+  prompt:
+    'Have someone check whether Blue Bottle Coffee on Market St in San Francisco is open right now. Spend no more than $10.',
+});
+
+console.log(text);`,
+    docsUrl: 'https://sidequestpays.com/docs#ai-sdk',
+    apiKeyUrl: 'https://sidequestpays.com/api-key',
+    websiteUrl: 'https://sidequestpays.com',
+    npmUrl: 'https://www.npmjs.com/package/sidequestpays',
   },
 ];
